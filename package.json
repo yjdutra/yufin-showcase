@@ -1,0 +1,32 @@
+{
+  "name": "yufin",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": ">=24.11 <25"
+  },
+  "scripts": {
+    "check": "biome check . && node scripts/secrets-scan.mjs && turbo run typecheck",
+    "test:etapa": "node scripts/test-etapa.mjs",
+    "test:full": "turbo run test test:e2e",
+    "dev": "turbo run dev --filter=@yufin/api --filter=@yufin/web",
+    "serve": "pnpm --filter @yufin/web build && pnpm --filter @yufin/api serve",
+    "demo": "node scripts/demo.mjs",
+    "db:generate": "pnpm --filter @yufin/api db:generate",
+    "db:migrate": "pnpm --filter @yufin/api db:migrate",
+    "db:reset": "pnpm --filter @yufin/api db:reset",
+    "auth:setup": "pnpm --filter @yufin/api auth:setup",
+    "mcp:token": "pnpm --filter @yufin/mcp mcp:token",
+    "prod:setup": "node scripts/prod-setup.mjs",
+    "pluggy:setup": "node scripts/pluggy-setup.mjs",
+    "pluggy:spike": "node scripts/pluggy-spike.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "railway": "3.12.0",
+    "turbo": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,74 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Defesa de supply chain: só instala versões publicadas há mais de 1 dia (minutos).
+minimumReleaseAge: 1440
+
+# Build scripts permitidos (pnpm 12: allowBuilds).
+allowBuilds:
+  esbuild: true
+
+catalog:
+  # tooling
+  typescript: 7.0.2
+  "@biomejs/biome": 2.5.14
+  turbo: 2.11.5
+  vitest: 5.0.5
+  fast-check: 4.10.2
+  "@playwright/test": 1.63.0
+  "@types/node": 24.19.0
+  # dados e validação
+  zod: 4.6.7
+  uuid: 14.0.2
+  # api
+  fastify: 5.12.8
+  fastify-type-provider-zod: 7.0.0
+  "@fastify/swagger": 9.9.0
+  "@fastify/static": 10.1.5
+  openapi-types: 12.1.3
+  "@fastify/cookie": 11.1.2
+  "@fastify/helmet": 13.1.1
+  "@fastify/rate-limit": 11.3.0
+  drizzle-orm: 0.45.3
+  drizzle-kit: 0.31.11
+  pg: 8.23.0
+  "@types/pg": 8.23.1
+  "@electric-sql/pglite": 0.5.8
+  pino-pretty: 13.1.3
+  # mcp
+  "@modelcontextprotocol/server": 2.4.0
+  "@modelcontextprotocol/node": 2.1.2
+  "@modelcontextprotocol/fastify": 2.0.1
+  "@modelcontextprotocol/client": 2.4.0
+  # web
+  react: 19.3.0
+  react-dom: 19.3.0
+  "@types/react": 19.3.0
+  "@types/react-dom": 19.3.0
+  vite: 8.3.8
+  "@vitejs/plugin-react": 6.1.1
+  "@tanstack/react-router": 1.170.46
+  "@tanstack/react-query": 5.104.0
+  tailwindcss: 4.3.3
+  "@tailwindcss/vite": 4.3.3
+  vite-plugin-pwa: 1.3.0
+  "@fontsource-variable/ibm-plex-sans": 5.3.0
+  lucide-react: 1.49.0
+  recharts: 3.10.1
+  react-is: 19.3.0
+
+# Correções de segurança em dependências transitivas (pnpm audit, 2026-12-03).
+# Só versões compatíveis (mesmo major); remover quando os pacotes diretos trouxerem a correção.
+overrides:
+  zod: 4.6.7
+  cross-spawn@7: ^7.1.2
+  source-map-js: ^1.2.2
+  fast-uri@3: ^3.1.9
+  fast-uri@4: ^4.2.3
+  hono: ^4.13.16
+  "@hono/node-server@1": ^1.19.18
+  ip-address: ^10.7.4
+  seroval: ~1.6.12
+  terser: ^5.51.3
+  serialize-javascript: ^7.1.3

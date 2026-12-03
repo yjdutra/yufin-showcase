@@ -1,0 +1,58 @@
+title = "YuFin"
+
+[extend]
+useDefault = true
+
+# Regras custom (G1-M2): formatos que as regras padrão não pegam.
+# Placeholders de documentação usam <...> e ficam de fora pela allowlist de cada regra.
+
+[[rules]]
+id = "yufin-postgres-url-password"
+description = "URL de Postgres com senha embutida"
+regex = '''postgres(?:ql)?://[^:\s/@]+:[^@\s<$]+@'''
+keywords = ["postgres"]
+
+[[rules.allowlists]]
+description = "Credenciais sabidamente falsas de doc e testes (valores exatos, não caminhos)"
+regexes = [
+  '''://(?:usuario|user|yufin):(?:senha|senha-secreta)@''',
+]
+
+[[rules]]
+id = "yufin-otpauth-secret"
+description = "URI otpauth:// com segredo TOTP"
+regex = '''otpauth://\S*secret=[A-Za-z2-7]{16,}'''
+keywords = ["otpauth"]
+
+[[rules]]
+id = "yufin-bearer-token"
+description = "Authorization Bearer com token longo"
+regex = '''[Bb]earer\s+[A-Za-z0-9_-]{20,}'''
+keywords = ["bearer"]
+
+[[rules]]
+id = "yufin-argon2id-phc"
+description = "Hash PHC argon2id"
+regex = '''\$argon2id\$v=19\$m=\d+,t=\d+,p=\d+\$[A-Za-z0-9+/]{11,}\$[A-Za-z0-9+/]{16,}'''
+keywords = ["argon2id"]
+
+[[rules]]
+id = "yufin-railway-host"
+description = "Host *.up.railway.app (domínio real de produção não vai para o repositório)"
+regex = '''[a-z0-9][a-z0-9-]*\.up\.railway\.app'''
+keywords = ["up.railway.app"]
+
+[[rules.allowlists]]
+description = "Placeholder dos testes e placeholders <...> de doc"
+regexes = [
+  '''^yufin\.up\.railway\.app$''',
+  '''<[A-Za-z0-9._ -]+>\.up\.railway\.app''',
+]
+
+[allowlist]
+description = "Placeholders <...> de documentação e env.example (casa só o trecho do segredo, nunca o arquivo)"
+regexes = [
+  '''<[A-Za-z0-9._ -]+>''',
+  # Segredo sabidamente falso dos testes da sincronização (valor exato).
+  '''segredo-falso-0123456789''',
+]

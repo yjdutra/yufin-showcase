@@ -1,0 +1,465 @@
+@import "tailwindcss";
+/*
+ * IBM Plex Sans variável servida pelo próprio app (CSP `font-src 'self'`). O arquivo declara todos
+ * os subconjuntos; o navegador baixa só o que o texto usa (`unicode-range`): na prática, `latin`.
+ * `build.assetsInlineLimit` (vite.config.ts) impede que o .woff2 vire data: URI.
+ */
+@import "@fontsource-variable/ibm-plex-sans/wght.css";
+
+/*
+ * Tokens das Etapas 02 e 03: docs/ux/design-system.md (§2 e §6). Nomes do shadcn em `:root`, escuro por
+ * `prefers-color-scheme` e expostos ao Tailwind via `@theme inline` (`bg-background`,
+ * `text-muted-foreground`, `border-input`...). Extensões financeiras: income (entrada), expense
+ * (= foreground; despesa NÃO usa vermelho), warning (atenção), danger (erro/estourado) e interest
+ * (juros, magenta). Componentes não usam classes cruas (`neutral-*`, `red-*`...) nem `dark:`.
+ */
+:root {
+  color-scheme: light dark;
+  -webkit-tap-highlight-color: transparent;
+
+  --background: #f5f6f8;
+  --foreground: #141a22;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #5b3fd1;
+  --primary-foreground: #ffffff;
+  --muted: #eceff3;
+  --muted-foreground: #586271;
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --border: #dce0e6;
+  --input: #788291;
+  --ring: #5b3fd1;
+
+  --income: #0b7a47;
+  --expense: var(--foreground);
+  --warning: #8f5300;
+  --warning-soft: #fff3d6;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --destructive: var(--danger);
+  --destructive-foreground: #ffffff;
+  --interest: #a8155f;
+  --interest-soft: #fbe7f1;
+
+  /* Etapa 03: categorias e gráficos (design-system §2.4). `cat-*` nunca em texto. */
+  --cat-1: #2a78d6;
+  --cat-2: #d9581f;
+  --cat-3: #0f8fa8;
+  --cat-4: #b57a00;
+  --cat-5: #8a5cc7;
+  --cat-6: #2f8a1f;
+  --cat-neutral: #7a8391;
+  --chart-expense: #3164a3;
+  --chart-income: #1f9a68;
+
+  /* Etapa 04: preenchimento das barras de meta (design-system §2.5). Não usar em texto. */
+  --meter-ok: #3164a3;
+  --meter-attention: #b87600;
+  --meter-over: #9c1c14;
+
+  --radius: 10px;
+  --elevation-popover: 0 8px 24px rgb(20 26 34 / 0.12), 0 1px 2px rgb(20 26 34 / 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e1217;
+    --foreground: #e6eaf0;
+    --card: #161b22;
+    --popover: #161b22;
+    --primary: #a18cf7;
+    --primary-foreground: #16102e;
+    --muted: #1e242c;
+    --muted-foreground: #98a2b0;
+    --border: #29303a;
+    --input: #6b7584;
+    --ring: #a78bfa;
+
+    --income: #45d08f;
+    --warning: #f2b544;
+    --warning-soft: #2b2210;
+    --danger: #ff7b70;
+    --danger-soft: #2e1614;
+    --destructive-foreground: #0e1217;
+    --interest: #f06dae;
+    --interest-soft: #2c1422;
+
+    --cat-1: #4a8fe8;
+    --cat-2: #df6a2a;
+    --cat-3: #1ca5bf;
+    --cat-4: #c98500;
+    --cat-5: #a066d0;
+    --cat-6: #3f9f2f;
+    /* --cat-neutral igual ao claro */
+    --chart-expense: #346aac;
+    --chart-income: #2c965d;
+    --meter-ok: #3d78c2;
+    --meter-attention: #bf8714;
+    --meter-over: #d43434;
+
+    --elevation-popover: 0 8px 24px rgb(0 0 0 / 0.55), 0 0 0 1px #29303a;
+  }
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-interest: var(--interest);
+  --color-interest-soft: var(--interest-soft);
+  --color-cat-1: var(--cat-1);
+  --color-cat-2: var(--cat-2);
+  --color-cat-3: var(--cat-3);
+  --color-cat-4: var(--cat-4);
+  --color-cat-5: var(--cat-5);
+  --color-cat-6: var(--cat-6);
+  --color-cat-neutral: var(--cat-neutral);
+  --color-chart-expense: var(--chart-expense);
+  --color-chart-income: var(--chart-income);
+  --color-meter-ok: var(--meter-ok);
+  --color-meter-attention: var(--meter-attention);
+  --color-meter-over: var(--meter-over);
+
+  --radius-sm: 6px;
+  --radius-md: var(--radius);
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-popover: var(--elevation-popover);
+}
+
+/* Escala fechada 13/14/15/16/18/22/28/36 (design-system §3.1). */
+@theme {
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.125rem;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.5rem;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100dvh;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Foco sempre visível no teclado (≥ 6:1 nos dois temas). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /*
+   * Alvos de foco programático (`<main>`/`<h1>` com tabindex=-1 depois de navegar) não são
+   * interativos nem alcançáveis por Tab: o anel ali parece um campo selecionado.
+   */
+  :where(main, h1, h2, h3)[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      /* biome-ignore lint/complexity/noImportantStyles: reduced-motion precisa vencer qualquer utilitário. */
+      transition-duration: 0s !important;
+      /* biome-ignore lint/complexity/noImportantStyles: idem. */
+      animation-duration: 0s !important;
+    }
+  }
+}
+
+/*
+ * Shell da Etapa 03 (docs/ux/telas/shell.md) e popovers nativos. Tudo em arquivo: a CSP
+ * (`style-src 'self'`) bloqueia <style> injetado em tempo de execução.
+ */
+@layer components {
+  /* < 1024 px: o fim da página não fica sob a barra inferior (64 + safe area + 24). */
+  @media (max-width: 1023.98px) {
+    .app-main {
+      padding-bottom: calc(64px + env(safe-area-inset-bottom) + 24px);
+    }
+  }
+
+  /* Teclado virtual aberto (resizes-content): a barra subiria e cobriria o campo em foco. */
+  body:has(main :is(input, textarea):focus) .bottom-nav {
+    display: none;
+  }
+
+  /* Cabeçalho do dia nos cards do celular: fixo logo abaixo do header (56 + safe area). */
+  .day-heading {
+    top: calc(56px + env(safe-area-inset-top));
+  }
+
+  /* Carregando (design-system §5.13): nada aparece antes de 300 ms. */
+  .delayed-reveal {
+    animation: delayed-reveal 0s linear 300ms both;
+  }
+
+  @keyframes delayed-reveal {
+    from {
+      visibility: hidden;
+    }
+    to {
+      visibility: visible;
+    }
+  }
+
+  /* Item selecionado da lista de faturas: barra de 3 px à esquerda sem mudar a largura. */
+  .invoice-item[aria-current="page"] {
+    box-shadow: inset 3px 0 0 var(--primary);
+  }
+
+  /* Popovers nativos: aparecem só com opacidade (120 ms; 0 com reduced-motion). */
+  .account-popover,
+  .sheet-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    opacity: 0;
+    transition:
+      opacity 120ms ease-out,
+      overlay 120ms allow-discrete,
+      display 120ms allow-discrete;
+  }
+
+  .account-popover:popover-open,
+  .sheet-popover:popover-open {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .account-popover:popover-open,
+    .sheet-popover:popover-open {
+      opacity: 0;
+    }
+  }
+
+  /*
+   * Menu da conta: ancorado no botão por CSS anchor positioning; sem suporte, `position: fixed`
+   * no canto. Nunca no centro (padrão do UA). Header: abaixo e à direita. Sidebar: acima.
+   */
+  .account-trigger-header {
+    anchor-name: --conta-header;
+  }
+
+  .account-trigger-sidebar {
+    anchor-name: --conta-sidebar;
+  }
+
+  @supports (anchor-name: --x) {
+    .account-popover-header {
+      position-anchor: --conta-header;
+      top: anchor(bottom);
+      right: anchor(right);
+      margin: 4px 0 0;
+    }
+
+    .account-popover-sidebar {
+      position-anchor: --conta-sidebar;
+      bottom: anchor(top);
+      left: anchor(left);
+      margin: 0 0 4px;
+    }
+  }
+
+  @supports not (anchor-name: --x) {
+    .account-popover-header {
+      top: calc(env(safe-area-inset-top) + 60px);
+      right: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .account-popover-header {
+        right: 24px;
+      }
+    }
+
+    .account-popover-sidebar {
+      bottom: 76px;
+      left: 12px;
+    }
+  }
+
+  /* Folha inferior (filtros de Lançamentos no celular), acima da barra inferior. */
+  .sheet-popover {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 70dvh;
+    overflow-y: auto;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .sheet-popover::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+
+  /*
+   * Popover de categoria (design-system §5.8). ≥ 1024 px: ancorado no chip (top/left calculados em
+   * JS a partir do chip e aplicados por CSSOM). Abaixo: folha inferior.
+   */
+  .category-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: 320px;
+    max-height: min(480px, calc(100dvh - 16px));
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      opacity 120ms ease-out,
+      overlay 120ms allow-discrete,
+      display 120ms allow-discrete;
+  }
+
+  .category-popover:popover-open {
+    display: flex;
+    opacity: 1;
+  }
+
+  @starting-style {
+    .category-popover:popover-open {
+      opacity: 0;
+    }
+  }
+
+  .category-popover-list {
+    max-height: 320px;
+  }
+
+  @media (max-width: 1023.98px) {
+    .category-popover {
+      inset: auto 0 0 0;
+      width: 100%;
+      max-width: none;
+      max-height: 70dvh;
+      border-radius: 24px 24px 0 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .category-popover-list {
+      max-height: none;
+    }
+
+    .category-popover::backdrop {
+      background: rgb(0 0 0 / 0.4);
+    }
+  }
+
+  /*
+   * Toast (design-system §5.10): região viva fixa desde o boot. ≥ 1024 px no canto inferior
+   * direito; abaixo, centralizado acima da barra inferior.
+   */
+  .toast-region {
+    position: fixed;
+    z-index: 40;
+    left: 16px;
+    right: 16px;
+    bottom: calc(64px + env(safe-area-inset-bottom) + 12px);
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  @media (min-width: 1024px) {
+    .toast-region {
+      left: auto;
+      right: 24px;
+      bottom: 24px;
+      justify-content: flex-end;
+    }
+
+    .toast {
+      width: auto;
+      min-width: 320px;
+    }
+  }
+
+  .toast {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 440px;
+    opacity: 1;
+    transition: opacity 120ms ease-out;
+  }
+
+  @starting-style {
+    .toast {
+      opacity: 0;
+    }
+  }
+
+  /* <select> nativo estilizado: o chevron é um ícone irmão (cor do tema), não imagem de fundo. */
+  .select-native {
+    appearance: none;
+  }
+}
+
+/*
+ * Cabeçalho fixo da tabela de lançamentos: com `border-collapse`, a borda do <th> não acompanha o
+ * `position: sticky`; a linha de baixo vira sombra interna.
+ */
+@layer components {
+  .th-cell {
+    box-shadow: inset 0 -1px 0 var(--border);
+  }
+}

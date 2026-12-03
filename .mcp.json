@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "yufin-dev": {
+      "type": "http",
+      "url": "${YUFIN_URL:-http://127.0.0.1:3000}/mcp",
+      "headers": { "Authorization": "Bearer ${YUFIN_DEV_TOKEN}" }
+    }
+  }
+}

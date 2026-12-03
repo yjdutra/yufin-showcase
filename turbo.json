@@ -1,0 +1,15 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["tsconfig.base.json", "vitest.config.ts", "pnpm-workspace.yaml"],
+  "tasks": {
+    "typecheck": { "dependsOn": ["^typecheck"] },
+    "test": { "cache": false },
+    "test:e2e": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "passThroughEnv": ["E2E_PORT", "CI", "PLAYWRIGHT_BROWSERS_PATH"]
+    },
+    "build": { "outputs": ["dist/**"] },
+    "dev": { "persistent": true, "cache": false }
+  }
+}

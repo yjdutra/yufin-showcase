@@ -1,0 +1,18 @@
+node_modules/
+dist/
+build/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+*.log
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store
+.data/
+amostras/
+.playwright-mcp/
+
+# Extratos reais do Yuri (dados financeiros pessoais): nunca versionar
+docs/extratos/
